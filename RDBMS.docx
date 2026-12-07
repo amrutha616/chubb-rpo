@@ -1,0 +1,83 @@
+RELATIONAL DATABASE MANAGEMENT SYSTEMS (RDBMS)
+
+Introduction
+
+People and organizations use information every day: schools manage students and courses, shops track products and orders, and hospitals maintain patient records. A database stores information in an organized form so it can be found and updated. A Database Management System (DBMS) is software that helps create and manage databases. A Relational Database Management System (RDBMS) is a type of DBMS that stores information in tables and connects related tables.
+
+WHAT IS AN RDBMS?
+
+An RDBMS is based on the relational model. It organizes data into tables made up of rows and columns. A table usually represents one subject, such as Customers, Products, or Orders. Each row represents one record, and each column represents an attribute of that record. For example, a Customers table could have CustomerID, CustomerName, Email, and City columns. Each row contains the details of one customer.
+
+Tables can be related to one another, so information does not have to be repeated in one large table. A Customers table can store each customer's information once, while an Orders table stores orders and identifies the customer who placed each order. Keys create these connections and help the database check that information is valid.
+
+Structured Query Language (SQL) is commonly used to work with relational databases. SQL can create tables, add and update records, search for information, combine data from related tables, and control access. Examples of widely used RDBMS products include MySQL, PostgreSQL, Microsoft SQL Server, Oracle Database, and SQLite.
+
+An RDBMS may also provide transactions, concurrent access controls, security, and backup and recovery tools. A transaction groups related operations. Many relational systems support ACID principles: atomicity (all operations in a transaction succeed or none do), consistency (rules remain satisfied), isolation (simultaneous work is managed safely), and durability (committed changes are retained).
+
+WHAT IS A TABLE?
+
+A table is a structured collection of related information arranged in rows and columns. A Products table, for example, might contain ProductID, ProductName, Category, and Price. Each column has a name and a data type. Data types specify what kind of value is appropriate, such as text, an integer, a date, or a decimal number. Each product's details form one row.
+
+Example of a Customers table:
+
+CustomerID | CustomerName | City
+-----------|--------------|-------
+101        | Amina Patel  | Delhi
+102        | Daniel Lee   | Mumbai
+
+In this example, CustomerID, CustomerName, and City are columns, while each customer's details make up a row. A database query can select only the information needed—for example, customers in Delhi or just the names and email addresses of all customers.
+
+Tables can have constraints: rules that restrict which values are accepted. A constraint can require a value, prevent duplicates, or require a value to match a record in another table. Constraints help protect data quality regardless of which application is accessing the database.
+
+PRIMARY KEY
+
+A primary key is a column, or combination of columns, that uniquely identifies every row in a table. Primary-key values must be unique and cannot be missing (NULL). In the Customers example, CustomerID can serve as the primary key because each customer is assigned a different ID.
+
+An ID is often more reliable than a name as a key. Two people may have the same name, and a person's name can change. An ID can remain stable while other details are updated. A primary key may consist of one column, such as OrderID, or multiple columns. A multi-column key is called a composite key and is useful when the combination of values uniquely identifies a record.
+
+FOREIGN KEY
+
+A foreign key is a column, or group of columns, in one table that refers to a key in another table. It represents a relationship between records. For example, an Orders table might contain OrderID, OrderDate, and CustomerID. OrderID is the primary key of Orders. CustomerID in Orders is a foreign key referring to CustomerID in Customers.
+
+This link means that each order belongs to a customer. The database can prevent an order from referring to a customer that does not exist. This protection is called referential integrity. One customer may place many orders, so many rows in Orders can have the same CustomerID. Therefore, a foreign key does not have to be unique.
+
+Some relationships are many-to-many. A student can take several courses, and each course can have many students. A linking table named Enrollments can connect Students and Courses. It might contain StudentID and CourseID as foreign keys. Together, those columns can be a composite primary key, preventing the same student-course combination from being entered twice.
+
+ADVANTAGES OF AN RDBMS
+
+1. Organized information. Tables give data a clear, consistent structure. Separating customers, products, and orders makes the database easier to understand and maintain.
+
+2. Reduced duplication. Related information can be stored once and referenced from other tables. A customer's address, for example, can be stored in Customers rather than copied into every order. This reduces unnecessary repetition and the risk of inconsistent copies. Careful database design is still required.
+
+3. Better data integrity. Primary keys, foreign keys, data types, and constraints help prevent duplicate identities, invalid values, and broken relationships.
+
+4. Flexible searching and reporting. SQL can filter, sort, combine, and summarize information. A business can find orders from a particular month, list products below a stock threshold, or calculate sales totals.
+
+5. Reliable transactions. Related changes can be handled as one transaction. For example, in a bank transfer, money should be removed from one account and added to another together; the database should not save only half of the operation.
+
+6. Multiple-user support. An RDBMS coordinates simultaneous reads and updates, allowing many users and applications to work with the same data while reducing conflicting changes.
+
+7. Security and permissions. Administrators can grant access according to a user's role. Some users may be permitted to view records, while only authorized users may change or delete them.
+
+8. Backup and recovery. Database systems provide tools for backing up information and restoring it after failures or mistakes. Organizations should schedule backups and test that restoration works.
+
+9. Mature technology. Relational databases have established tools, documentation, standards, and a large community of developers and administrators.
+
+LIMITATIONS AND GOOD PRACTICES
+
+An RDBMS is not the best solution for every task. Designing tables and relationships takes planning, and scaling a very large distributed system may be challenging. Some applications with highly variable or document-shaped data may suit another database approach better. Relational systems also require maintenance, security updates, monitoring, and tested backups.
+
+Good practice includes choosing suitable data types, defining primary and foreign keys, avoiding unnecessary duplication, and applying constraints that reflect real requirements. Give each user only the permissions needed for their work. Select a database design and product according to the application's information, workload, security needs, and expected growth.
+
+CONCLUSION
+
+An RDBMS stores structured information in related tables. Tables arrange records in rows and attributes in columns. A primary key uniquely identifies each row, while a foreign key connects records across tables and helps keep those relationships valid. SQL, constraints, transactions, security controls, and recovery tools make an RDBMS a dependable choice for many business and application databases.
+
+SUGGESTED IMAGES
+
+Add a diagram of related tables and keys, and an illustration of a table's rows and columns. These Wikimedia Commons categories can be used to find images:
+
+Relational model diagrams: https://commons.wikimedia.org/wiki/Category:Relational_model
+Database diagrams: https://commons.wikimedia.org/wiki/Category:Database_diagrams
+
+Suggested captions: “Figure 1. Related tables connected through key fields.” “Figure 2. A database table organizes records into rows and attributes into columns.” Open each image's individual file page before using it, and follow its license and attribution requirements. With standard font, spacing, and margins, this material is intended to fill approximately three to four pages.
