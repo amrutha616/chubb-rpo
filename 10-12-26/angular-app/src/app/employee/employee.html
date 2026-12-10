@@ -1,1 +1,11 @@
-<p>employee works!</p>
+<h2>Employee Profile</h2>
+<p>Employee ID: {{ employeeId }}   </p>
+<p>Employee Name: {{ employeeName }}   </p>
+<p>Designation: {{ designation }}   </p>
+<p>Experience: {{ experience }} years</p>
+<p>Monthly Salary: {{ salary }}   </p>
+<p>Annual Salary: {{ salary * 12 }}   </p>
+
+<button [disabled]="isDisabled" (click)="isDisabled = !isDisabled">Toggle Disable</button>
+edit employee
+<a [href]="website" target="_blank" rel = "noopener">Angular Website</a>
