@@ -1,0 +1,43 @@
+
+<main class="container">
+
+  <h2>Student Marks Management</h2>
+
+  <section class="parent-card">
+
+    <h3>Parent Component – Result Summary</h3>
+    <hr>
+
+    <p>
+      <span>Student Name</span>
+      <span>{{ studentName }}</span>
+    </p>
+
+    <p>
+      <span>Total Marks</span>
+      <strong>{{ totalMarks }} / 300</strong>
+    </p>
+
+    <p>
+      <span>Percentage</span>
+      <strong>{{ percentage }}%</strong>
+    </p>
+
+    <p>
+      <span>Result</span>
+      <strong>{{ result }}</strong>
+    </p>
+
+  </section>
+
+  <section class="communication">
+    <span>↓ input()</span>
+    <span>↑ output()</span>
+  </section>
+
+  <app-student
+    [marks]="marks"
+    (marksChanged)="updateMarks($event)">
+  </app-student>
+
+</main>
