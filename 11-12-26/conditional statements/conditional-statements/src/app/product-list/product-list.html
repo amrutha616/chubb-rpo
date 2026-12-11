@@ -1,0 +1,136 @@
+
+<div class="container">
+
+  <h1>Product Management System</h1>
+
+  <!-- Show and Hide Products -->
+  <button (click)="toggleProducts()">
+    {{ showProducts ? 'Hide Products' : 'Show Products' }}
+  </button>
+
+  <!-- Clear All Products -->
+  <button class="clear-btn" (click)="clearAllProducts()">
+    Clear All Products
+  </button>
+
+  <!-- Product Table -->
+  @if (showProducts) {
+
+    <h2>Product List</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>S.No</th>
+          <th>ID</th>
+          <th>Product</th>
+          <th>Price</th>
+          <th>Stock</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        @for (product of products; track product.id; let i = $index) {
+
+          <tr>
+            <td>{{ i + 1 }}</td>
+
+            <td>{{ product.id }}</td>
+
+            <td>{{ product.name }}</td>
+
+            <td>₹{{ product.price }}</td>
+
+            <td>{{ product.stock }}</td>
+
+            <td>
+
+              @if (product.stock > 5) {
+                <span class="in-stock">In Stock</span>
+              }
+              @else if (product.stock >= 1) {
+                <span class="low-stock">Low Stock</span>
+              }
+              @else {
+                <span class="out-stock">Out of Stock</span>
+              }
+
+            </td>
+
+            <td>
+              <button
+                class="delete-btn"
+                (click)="deleteProduct(product.id)">
+                Delete
+              </button>
+            </td>
+
+          </tr>
+
+        }
+
+        @empty {
+          <tr>
+            <td colspan="7">No products available</td>
+          </tr>
+        }
+
+      </tbody>
+    </table>
+
+  }
+  @else {
+
+    <h2>Products are hidden!</h2>
+    <p>Click Show Products to display the list.</p>
+
+  }
+
+  <!-- Category Information -->
+  <h2>Product Categories</h2>
+
+  <button (click)="changeCategory('Electronics')">
+    Electronics
+  </button>
+
+  <button (click)="changeCategory('Accessories')">
+    Accessories
+  </button>
+
+  <button (click)="changeCategory('Furniture')">
+    Furniture
+  </button>
+
+  @switch (selectedCategory) {
+
+    @case ('Electronics') {
+      <div class="category">
+        <h3>Electronics</h3>
+        <p>Products like laptops, smartphones and monitors.</p>
+      </div>
+    }
+
+    @case ('Accessories') {
+      <div class="category">
+        <h3>Accessories</h3>
+        <p>Products like keyboards, mouse and headphones.</p>
+      </div>
+    }
+
+    @case ('Furniture') {
+      <div class="category">
+        <h3>Furniture</h3>
+        <p>Products like chairs, tables and cupboards.</p>
+      </div>
+    }
+
+    @default {
+      <p>Select a category.</p>
+    }
+
+  }
+
+</div>

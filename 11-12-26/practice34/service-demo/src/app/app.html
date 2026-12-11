@@ -1,0 +1,36 @@
+
+<div class="container">
+
+  <h1>Calculator</h1>
+
+  <div class="calculator">
+
+    <input
+      type="number"
+      [(ngModel)]="num1"
+      placeholder="Enter first number"
+    >
+
+    <input
+      type="number"
+      [(ngModel)]="num2"
+      placeholder="Enter second number"
+    >
+
+    <div class="buttons">
+
+      <button (click)="addition()">ADD (+)</button>
+
+      <button (click)="subtraction()">SUB (-)</button>
+
+      <button (click)="multiplication()">MUL (*)</button>
+
+      <button (click)="division()">DIV (/)</button>
+
+    </div>
+
+    <h2>Result: {{ result }}</h2>
+
+  </div>
+
+</div>
