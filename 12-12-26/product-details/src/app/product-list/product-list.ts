@@ -1,6 +1,6 @@
 
 import { Component } from '@angular/core';
-import {CurrencyPipe} from '@angular/common';
+
 
 interface Product {
   id: number;
@@ -14,7 +14,7 @@ interface Product {
 
 @Component({
   selector: 'app-product-list',
-  imports: [CurrencyPipe],
+  imports: [],
   templateUrl: './product-list.html',
   styleUrl: './product-list.css'
 })
