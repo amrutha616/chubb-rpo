@@ -1,0 +1,26 @@
+<main class="page">
+  <a class="back-link" routerLink="/products">Back to products</a>
+
+  @if (product(); as item) {
+    <section class="details-card" aria-labelledby="product-name">
+      <p class="eyebrow">Product details</p>
+      <h1 id="product-name">{{ item.name }}</h1>
+      <dl>
+        <div>
+          <dt>Product ID</dt>
+          <dd>{{ item.id }}</dd>
+        </div>
+        <div>
+          <dt>Price</dt>
+          <dd class="price">{{ item.price | currency:'INR':'symbol':'1.0-0' }}</dd>
+        </div>
+      </dl>
+    </section>
+  } @else {
+    <section class="details-card" aria-labelledby="not-found-title">
+      <p class="eyebrow">Product details</p>
+      <h1 id="not-found-title">Product not found</h1>
+      <p>The product may have been removed or the link may be invalid.</p>
+    </section>
+  }
+</main>
