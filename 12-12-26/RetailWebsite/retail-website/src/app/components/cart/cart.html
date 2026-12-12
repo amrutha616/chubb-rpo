@@ -1,0 +1,57 @@
+
+<section class="cart-page" aria-labelledby="cart-title">
+  <header class="cart-heading">
+    <p class="eyebrow">Your considered choices</p>
+    <h1 id="cart-title">Shopping cart</h1>
+    <p>Review your items and make them just right.</p>
+  </header>
+
+  <div class="cart-layout" *ngIf="cartItems.length > 0; else emptyCart">
+    <div class="cart-items">
+      <article *ngFor="let item of cartItems" class="cart-item">
+        <img
+          *ngIf="item.image"
+          class="cart-image"
+          [src]="item.image"
+          [alt]="item.name"
+          width="180"
+          height="140"
+        >
+        <div class="item-details">
+          <p class="item-category">{{ item.category }}</p>
+          <h2>{{ item.name }}</h2>
+          <p class="item-price">₹{{ item.price | number }} <span>each</span></p>
+          <button class="remove-button" type="button" (click)="removeItem(item.name)">Remove</button>
+        </div>
+        <div class="item-actions">
+          <p class="subtotal-label">Subtotal</p>
+          <p class="item-subtotal">₹{{ item.price * item.quantity | number }}</p>
+          <div class="quantity-controls" [attr.aria-label]="'Quantity for ' + item.name">
+            <button type="button" (click)="decrease(item.name)" [attr.aria-label]="'Decrease ' + item.name + ' quantity'">−</button>
+            <span aria-live="polite">{{ item.quantity }}</span>
+            <button type="button" (click)="increase(item.name)" [attr.aria-label]="'Increase ' + item.name + ' quantity'">+</button>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <aside class="order-summary">
+      <p class="summary-label">Order summary</p>
+      <div class="summary-line">
+        <span>{{ cartItems.length }} {{ cartItems.length === 1 ? 'item' : 'items' }}</span>
+        <strong>₹{{ getTotal() | number }}</strong>
+      </div>
+      <p class="summary-note">Shipping and taxes calculated at checkout.</p>
+      <button class="checkout-button" type="button" disabled>Checkout coming soon</button>
+    </aside>
+  </div>
+
+  <ng-template #emptyCart>
+    <div class="empty-cart">
+      <span class="empty-cart-icon" aria-hidden="true">♡</span>
+      <h2>Your cart is taking a little break</h2>
+      <p>When you find something you love, it’ll be waiting here.</p>
+      <a routerLink="/products">Browse products <span aria-hidden="true">→</span></a>
+    </div>
+  </ng-template>
+</section>

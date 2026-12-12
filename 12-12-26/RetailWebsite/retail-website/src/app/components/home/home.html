@@ -1,0 +1,38 @@
+<div class="home-page">
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">Good things, thoughtfully chosen</p>
+      <h1>{{ title }}</h1>
+      <p>Everyday essentials and little upgrades, picked to make life feel that bit better.</p>
+      <a class="hero-cta" routerLink="/products">Explore the collection <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <span class="hero-orbit"></span>
+      <span class="hero-note">Find your<br>everyday<br>favourite</span>
+    </div>
+  </section>
+
+  <section class="featured-section" aria-labelledby="featured-title">
+    <div class="section-heading">
+      <div>
+        <p>Made for your everyday</p>
+        <h2 id="featured-title">Featured finds</h2>
+      </div>
+      <p>A few favourites to get you started.</p>
+    </div>
+
+    <div class="product-container">
+      <article class="product-card" *ngFor="let product of products">
+        <img class="product-image" [src]="product.image" [alt]="product.name" width="640" height="480">
+        <div class="product-info">
+          <h3>{{ product.name }}</h3>
+          <p class="product-category">{{ product.category }}</p>
+          <div class="product-bottom">
+            <p class="product-price">₹{{ product.price | number }}</p>
+            <button type="button" (click)="addToCart(product)">Add to cart</button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+</div>

@@ -1,0 +1,24 @@
+<header class="site-header">
+  <nav class="navbar" aria-label="Main navigation">
+    <a class="brand" routerLink="/" aria-label="Retail Store home">
+      <span class="brand-mark" aria-hidden="true">R</span>
+      <h2>Retail Store</h2>
+    </a>
+
+    <div class="nav-links">
+      <a routerLink="/" routerLinkActive [routerLinkActiveOptions]="{ exact: true }" ariaCurrentWhenActive="page">Home</a>
+      <a routerLink="/products" routerLinkActive ariaCurrentWhenActive="page">Products</a>
+      <a routerLink="/about" routerLinkActive ariaCurrentWhenActive="page">About Us</a>
+      <a routerLink="/contact" routerLinkActive ariaCurrentWhenActive="page">Contact Us</a>
+      <a routerLink="/cart" routerLinkActive ariaCurrentWhenActive="page">Cart</a>
+    </div>
+  </nav>
+</header>
+
+<main class="site-content">
+  <router-outlet></router-outlet>
+</main>
+
+<footer class="site-footer">
+  <p>Thoughtful finds for everyday living. © 2026 Retail Store.</p>
+</footer>

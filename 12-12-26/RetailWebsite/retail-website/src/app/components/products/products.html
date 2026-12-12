@@ -1,0 +1,41 @@
+<section class="products-page" aria-labelledby="products-title">
+  <header class="page-heading">
+    <p>Find something good</p>
+    <h1 id="products-title">Our products</h1>
+    <span>Useful, well-loved picks for your day-to-day.</span>
+  </header>
+
+  <label class="search-field">
+    <span class="search-icon" aria-hidden="true">⌕</span>
+    <span class="visually-hidden">Search products</span>
+    <input
+      type="search"
+      [(ngModel)]="searchText"
+      placeholder="Search the collection"
+      aria-label="Search products"
+    >
+    <span class="result-count">{{ filteredProducts.length }} items</span>
+  </label>
+
+  <div class="product-container" *ngIf="filteredProducts.length > 0; else noProducts">
+    <article class="product-card" *ngFor="let product of filteredProducts">
+      <img class="product-image" [src]="product.image" [alt]="product.name" width="640" height="480">
+      <div class="product-info">
+        <p class="product-category">{{ product.category }}</p>
+        <h2>{{ product.name }}</h2>
+        <div class="product-bottom">
+          <p class="product-price">₹{{ product.price | number }}</p>
+          <button type="button" (click)="addToCart(product)">Add to cart</button>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <ng-template #noProducts>
+    <div class="empty-results">
+      <span aria-hidden="true">⌕</span>
+      <h2>No matches just yet</h2>
+      <p>Try another search to explore the collection.</p>
+    </div>
+  </ng-template>
+</section>
