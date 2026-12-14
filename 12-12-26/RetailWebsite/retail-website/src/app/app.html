@@ -12,6 +12,23 @@
       <a routerLink="/contact" routerLinkActive ariaCurrentWhenActive="page">Contact Us</a>
       <a routerLink="/cart" routerLinkActive ariaCurrentWhenActive="page">Cart</a>
     </div>
+
+    <form class="nav-search" role="search" (ngSubmit)="searchProducts()">
+      <label class="visually-hidden" for="site-search">Search products</label>
+      <input
+        id="site-search"
+        type="search"
+        name="search"
+        [(ngModel)]="searchText"
+        placeholder="Search products"
+      >
+      <button type="submit" aria-label="Search products">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="10.8" cy="10.8" r="6.3"></circle>
+          <path d="m15.4 15.4 4.2 4.2"></path>
+        </svg>
+      </button>
+    </form>
   </nav>
 </header>
 

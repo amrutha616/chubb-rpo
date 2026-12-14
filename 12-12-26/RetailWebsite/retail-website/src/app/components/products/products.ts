@@ -2,6 +2,8 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { ActivatedRoute } from '@angular/router';
 import { CartService, Product } from '../../services/cart';
 
 @Component({
@@ -30,7 +32,16 @@ export class Products {
     );
   }
 
-  constructor(private cartService: CartService) {}
+  constructor(
+    private cartService: CartService,
+    route: ActivatedRoute
+  ) {
+    route.queryParamMap
+      .pipe(takeUntilDestroyed())
+      .subscribe(params => {
+        this.searchText = params.get('search') ?? '';
+      });
+  }
 
   addToCart(product: Product) {
     this.cartService.addToCart(product);

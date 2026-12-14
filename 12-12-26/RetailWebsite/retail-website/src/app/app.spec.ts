@@ -1,12 +1,13 @@
 import { TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { Router, provideRouter } from '@angular/router';
 import { App } from './app';
+import { routes } from './app.routes';
 
 describe('App', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [App],
-      providers: [provideRouter([])],
+      providers: [provideRouter(routes)],
     }).compileComponents();
   });
 
@@ -22,5 +23,15 @@ describe('App', () => {
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.querySelector('nav h2')?.textContent).toContain('Retail Store');
     expect(compiled.querySelectorAll('.nav-links a').length).toBe(5);
+  });
+
+  it('navigates to matching products from the navigation search', async () => {
+    const fixture = TestBed.createComponent(App);
+    const app = fixture.componentInstance;
+    app.searchText = '  watch  ';
+
+    await app.searchProducts();
+
+    expect(TestBed.inject(Router).url).toBe('/products?search=watch');
   });
 });
