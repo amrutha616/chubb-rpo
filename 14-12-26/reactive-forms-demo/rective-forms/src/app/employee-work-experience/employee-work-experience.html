@@ -1,0 +1,155 @@
+
+<div class="page">
+
+  <div class="main-card">
+
+    <h2>Employee Work Experience</h2>
+
+    <form [formGroup]="employeeForm">
+
+      <!-- Employee Name -->
+      <div class="form-group">
+
+        <label>Employee Name</label>
+
+        <input
+          type="text"
+          formControlName="employeeName"
+          placeholder="Enter employee name"
+        />
+
+      </div>
+
+      <!-- Email -->
+      <div class="form-group">
+
+        <label>Email</label>
+
+        <input
+          type="email"
+          formControlName="email"
+          placeholder="Enter email"
+        />
+
+      </div>
+
+      <!-- Experience FormArray -->
+      <div formArrayName="experiences">
+
+        @for (
+          experience of experiences.controls;
+          track $index;
+          let i = $index
+        ) {
+
+          <!-- Individual Experience FormGroup -->
+          <div class="experience-card" [formGroupName]="i">
+
+            <div class="experience-heading">
+
+              <label>Experience {{ i + 1 }}</label>
+
+              <button
+                type="button"
+                class="remove-btn"
+                (click)="removeExperience(i)">
+
+                Remove
+
+              </button>
+
+            </div>
+
+            <!-- Company Name -->
+            <div class="form-group">
+
+              <label>Company Name</label>
+
+              <input
+                type="text"
+                formControlName="companyName"
+                placeholder="Enter company name"
+              />
+
+            </div>
+
+            <!-- Designation -->
+            <div class="form-group">
+
+              <label>Designation</label>
+
+              <input
+                type="text"
+                formControlName="designation"
+                placeholder="Enter designation"
+              />
+
+            </div>
+
+            <!-- Years and Salary -->
+            <div class="details-row">
+
+              <div class="form-group">
+
+                <label>Years of Experience</label>
+
+                <input
+                  type="number"
+                  formControlName="yearsOfExperience"
+                  min="0"
+                />
+
+              </div>
+
+              <div class="form-group">
+
+                <label>Previous Salary</label>
+
+                <input
+                  type="number"
+                  formControlName="previousSalary"
+                  min="0"
+                />
+
+              </div>
+
+            </div>
+
+          </div>
+
+        }
+
+      </div>
+
+      <!-- Add Experience -->
+      <button
+        type="button"
+        class="add-btn"
+        (click)="addExperience()">
+
+        + Add Experience
+
+      </button>
+
+      <hr />
+
+      <!-- Summary -->
+      <div class="summary">
+
+        <p>
+          <span>Total Companies</span>
+          <strong>{{ totalCompanies }}</strong>
+        </p>
+
+        <p>
+          <span>Total Experience</span>
+          <strong>{{ totalExperience }} Years</strong>
+        </p>
+
+      </div>
+
+    </form>
+
+  </div>
+
+</div>

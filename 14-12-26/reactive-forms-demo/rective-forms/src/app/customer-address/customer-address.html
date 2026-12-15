@@ -1,0 +1,96 @@
+
+<div class="page">
+
+  <div class="address-card">
+
+    <h2>Customer Address Management</h2>
+
+    <form [formGroup]="customerForm">
+
+      <!-- Customer Name -->
+      <div class="form-group">
+        <label>Customer Name</label>
+
+        <input
+          type="text"
+          formControlName="customerName"
+          placeholder="Enter customer name"
+        />
+      </div>
+
+      <!-- Mobile Number -->
+      <div class="form-group">
+        <label>Mobile Number</label>
+
+        <input
+          type="text"
+          formControlName="mobileNumber"
+          placeholder="Enter mobile number"
+        />
+      </div>
+
+      <hr />
+
+      <!-- Customer Addresses -->
+      <h3>Customer Addresses</h3>
+
+      <div formArrayName="addresses">
+
+        @for (address of addresses.controls; track $index; let i = $index) {
+
+          <div class="address-item">
+
+            <div class="address-heading">
+
+              <label>Address {{ i + 1 }}</label>
+
+              <button
+                type="button"
+                class="remove-btn"
+                (click)="removeAddress(i)">
+                Remove
+              </button>
+
+            </div>
+
+            <textarea
+              [formControlName]="i"
+              placeholder="Enter address">
+            </textarea>
+
+          </div>
+
+        }
+
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="actions">
+
+        <button
+          type="button"
+          class="add-btn"
+          (click)="addAddress()"
+          [disabled]="addresses.length >= 5">
+          + Add Address
+        </button>
+
+        <button
+          type="button"
+          class="clear-btn"
+          (click)="clearAll()">
+          Clear All
+        </button>
+
+      </div>
+
+      <!-- Address Counter -->
+      <p class="counter">
+        Total Addresses: {{ addresses.length }} / 5
+      </p>
+
+    </form>
+
+  </div>
+
+</div>

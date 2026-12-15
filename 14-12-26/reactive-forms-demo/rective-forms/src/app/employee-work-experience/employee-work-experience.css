@@ -1,0 +1,121 @@
+
+.page {
+  min-height: 100vh;
+  background: #292d3a;
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  box-sizing: border-box;
+}
+
+.main-card {
+  width: 550px;
+  background: #f8fafc;
+  padding: 12px;
+  border-radius: 7px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+h2 {
+  background: #293f8b;
+  color: white;
+  font-size: 16px;
+  padding: 15px;
+  margin: 0 0 12px;
+  border-radius: 5px 5px 0 0;
+}
+
+form {
+  padding: 0 8px;
+}
+
+.form-group {
+  margin-bottom: 10px;
+  flex: 1;
+}
+
+label {
+  display: block;
+  font-size: 12px;
+  margin-bottom: 7px;
+  color: #444;
+}
+
+input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 9px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  outline: none;
+  font-size: 13px;
+}
+
+input:focus {
+  border-color: #293f8b;
+}
+
+.experience-card {
+  background: white;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  padding: 10px;
+  margin: 10px 0;
+}
+
+.experience-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.experience-heading label {
+  font-weight: bold;
+  color: #222;
+}
+
+.remove-btn {
+  border: none;
+  background: white;
+  color: #d9534f;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.details-row {
+  display: flex;
+  gap: 10px;
+}
+
+.add-btn {
+  width: 100%;
+  padding: 10px;
+  background: #f8fafc;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  color: #293f8b;
+  cursor: pointer;
+  margin-top: 5px;
+}
+
+.add-btn:hover {
+  background: #e9eefb;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid #ddd;
+  margin: 15px 0;
+}
+
+.summary p {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  margin: 15px 0;
+}
+
+.summary strong {
+  color: #333;
+}
