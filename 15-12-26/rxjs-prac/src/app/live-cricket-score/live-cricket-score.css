@@ -1,0 +1,70 @@
+
+.container {
+  max-width: 850px;
+  margin: 30px auto;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  border: 1px solid #ddd;
+  border-radius: 15px;
+}
+
+.score-card {
+  background: #194532;
+  color: white;
+  text-align: center;
+  padding: 25px;
+  border-radius: 12px;
+}
+
+.score-card h1 {
+  font-size: 50px;
+  margin: 15px 0;
+}
+
+.score-card p {
+  color: #ccc;
+}
+
+button {
+  padding: 9px 18px;
+  margin: 5px;
+  border: 1px solid #ddd;
+  border-radius: 25px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+button:hover {
+  background: #ddd;
+  color: #194532;
+}
+
+.reset {
+  margin-top: 12px;
+}
+
+.subscribers {
+  display: flex;
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.subscriber {
+  flex: 1;
+  text-align: center;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 15px;
+}
+
+.subscriber button {
+  color: #222;
+}
+
+@media (max-width: 600px) {
+  .subscribers {
+    flex-direction: column;
+  }
+}

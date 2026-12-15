@@ -1,0 +1,116 @@
+
+<div class="container">
+
+  <h2>🛒 Shopping Cart</h2>
+
+  <!-- Cart Count -->
+  <div class="cart-section">
+
+    <p>Current Cart Count</p>
+
+    <h1>{{ cartCount }}</h1>
+
+    <div class="button-group">
+
+      <button
+        class="remove-btn"
+        (click)="removeProduct()"
+        [disabled]="cartCount === 0">
+
+        − Remove
+
+      </button>
+
+      <button
+        class="add-btn"
+        (click)="addProduct()">
+
+        + Add Product
+
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- Subscribers -->
+  <div class="subscribers">
+
+    <div class="subscriber-card">
+
+      <h3>Subscriber 1</h3>
+
+      <p>
+        {{ isSubscriber1Active ? 'Subscribed' : 'Not subscribed' }}
+      </p>
+
+      <h2>
+        {{ isSubscriber1Active ? '●' : '—' }}
+      </h2>
+
+      <button
+        class="subscribe-btn"
+        (click)="toggleSubscriber1()">
+
+        {{ isSubscriber1Active ? 'Unsubscribe' : 'Subscribe' }}
+
+      </button>
+
+    </div>
+
+    <div class="subscriber-card">
+
+      <h3>Subscriber 2</h3>
+
+      <p>
+        {{ isSubscriber2Active ? 'Subscribed' : 'Not subscribed' }}
+      </p>
+
+      <h2>
+        {{ isSubscriber2Active ? '●' : '—' }}
+      </h2>
+
+      <button
+        class="subscribe-btn"
+        (click)="toggleSubscriber2()">
+
+        {{ isSubscriber2Active ? 'Unsubscribe' : 'Subscribe' }}
+
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- Console Output -->
+  <div class="console">
+
+    <p>Console output</p>
+
+    @if (consoleOutput.length === 0) {
+
+      <p>No subscriber output yet.</p>
+
+    }
+    @else {
+
+      @for (message of consoleOutput; track $index) {
+
+        <p>{{ message }}</p>
+
+      }
+
+    }
+
+  </div>
+
+  <!-- Reset -->
+  <button
+    class="reset-btn"
+    (click)="resetDemo()">
+
+    Reset Demo
+
+  </button>
+
+</div>

@@ -1,10 +1,10 @@
 
 import { Component } from '@angular/core';
-import { CountDown } from './count-down/count-down';
+import { LiveCricketScore } from './live-cricket-score/live-cricket-score';
 
 @Component({
   selector: 'app-root',
-  imports: [CountDown],
+  imports: [LiveCricketScore],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })

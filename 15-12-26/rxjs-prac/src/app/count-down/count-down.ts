@@ -1,6 +1,6 @@
 
 import { Component, signal, OnDestroy } from '@angular/core';
-import { Subscription, filter, interval, map, take } from 'rxjs';
+import { Subscription, interval, map, take } from 'rxjs';
 
 @Component({
   selector: 'app-count-down',
@@ -10,29 +10,30 @@ import { Subscription, filter, interval, map, take } from 'rxjs';
 })
 export class CountDown implements OnDestroy {
 
-  counter = signal(0);
+  counter = signal(10);
 
   subscription?: Subscription;
 
   startObservable() {
+
+    // Stop any previously running countdown
     this.subscription?.unsubscribe();
-    this.counter.set(0);
 
-    /*/let employees = [
-      { name: 'John', age: 30 },
-      { name: 'Jane', age: 25 },
-      { name: 'Bob', age: 35 }
-    ];
-    let observable = from(employees);/*/
+    // Reset countdown to 10
+    this.counter.set(10);
 
+    // Start countdown
     this.subscription = interval(1000).pipe(
-      map(value => value + 1),
-      filter(value => value % 2 === 0),
-      take(5)
+      map(value => 10 - value - 1),
+      take(10)
     ).subscribe({
-      next: value => this.counter.set(value),
+
+      next: value => {
+        this.counter.set(value);
+      },
+
       complete: () => {
-        console.log('Completed');
+        console.log('Countdown completed!');
       }
 
     });
@@ -42,6 +43,7 @@ export class CountDown implements OnDestroy {
   stopObservable() {
 
     this.subscription?.unsubscribe();
+    this.subscription = undefined;
 
   }
 
