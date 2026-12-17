@@ -1,0 +1,19 @@
+<h2>Policy Details</h2>
+
+<p>Selected Policy ID: {{ policyId }}</p>
+
+@if (policyId === '101') {
+  <h3>Health Insurance</h3>
+  <p>Provides medical coverage and healthcare benefits.</p>
+}
+@else if (policyId === '102') {
+  <h3>Life Insurance</h3>
+  <p>Provides financial protection to your family.</p>
+}
+@else if (policyId === '103') {
+  <h3>Vehicle Insurance</h3>
+  <p>Provides protection against vehicle-related damages.</p>
+}
+@else {
+  <p>Policy not found.</p>
+}
