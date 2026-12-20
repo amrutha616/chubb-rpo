@@ -16,27 +16,13 @@ export class Login {
   errorMessage = signal('');
 
   login(username: string, password: string) {
-
     this.errorMessage.set('');
 
-    this.auth.login(username, password).subscribe({
+    if (this.auth.login(username, password)) {
+      this.router.navigate(['/payroll']);
+      return;
+    }
 
-      next: response => {
-
-        console.log('Login successful');
-
-        this.router.navigate(['/payroll']);
-
-      },
-
-      error: err => {
-
-        this.errorMessage.set('Login failed');
-
-      }
-
-    });
-
+    this.errorMessage.set('Login failed');
   }
-
 }
